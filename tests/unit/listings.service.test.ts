@@ -35,22 +35,24 @@ const {
 }));
 
 vi.mock('@/domains/listings/repositories/listing.repository', () => ({
-  ListingRepository: vi.fn().mockImplementation(() => ({
-    create: mockCreate,
-    findById: mockFindById,
-    update: mockUpdate,
-    delete: mockDelete,
-    list: mockList,
-    isFavorited: mockIsFavorited,
-    addFavorite: mockAddFavorite,
-    removeFavorite: mockRemoveFavorite,
-    getFavorites: mockGetFavorites,
-    incrementInquiryCount: mockIncrementInquiryCount,
-    incrementOfferCount: mockIncrementOfferCount,
-    createInquiry: mockCreateInquiry,
-    createOffer: mockCreateOffer,
-    respondToOffer: mockRespondToOffer,
-  })),
+  ListingRepository: vi.fn().mockImplementation(function () {
+    return {
+      create: mockCreate,
+      findById: mockFindById,
+      update: mockUpdate,
+      delete: mockDelete,
+      list: mockList,
+      isFavorited: mockIsFavorited,
+      addFavorite: mockAddFavorite,
+      removeFavorite: mockRemoveFavorite,
+      getFavorites: mockGetFavorites,
+      incrementInquiryCount: mockIncrementInquiryCount,
+      incrementOfferCount: mockIncrementOfferCount,
+      createInquiry: mockCreateInquiry,
+      createOffer: mockCreateOffer,
+      respondToOffer: mockRespondToOffer,
+    };
+  }),
 }));
 
 const sellerId = 'seller-123';
