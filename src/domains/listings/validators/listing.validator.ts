@@ -59,7 +59,14 @@ export const listListingsSchema = z.object({
   sortOrder: z.enum(['asc', 'desc']).optional().default('desc'),
 });
 
-export const updateListingSchema = createListingSchema.partial();
+const updateListingShape = Object.fromEntries(
+  Object.entries(createListingSchema.shape).map(([key, field]) => {
+    const schema = field instanceof z.ZodDefault ? field.removeDefault() : field;
+    return [key, schema.optional()];
+  }),
+) as z.ZodRawShape;
+
+export const updateListingSchema = z.object(updateListingShape);
 
 export const publishListingSchema = z.object({
   listingId: z.string().uuid(),
