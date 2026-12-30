@@ -2,20 +2,37 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ListingService } from '@/domains/listings/services/listing.service';
 import { ListingRepository } from '@/domains/listings/repositories/listing.repository';
 
-const mockCreate = vi.fn();
-const mockFindById = vi.fn();
-const mockUpdate = vi.fn();
-const mockDelete = vi.fn();
-const mockList = vi.fn();
-const mockIsFavorited = vi.fn();
-const mockAddFavorite = vi.fn();
-const mockRemoveFavorite = vi.fn();
-const mockGetFavorites = vi.fn();
-const mockIncrementInquiryCount = vi.fn();
-const mockIncrementOfferCount = vi.fn();
-const mockCreateInquiry = vi.fn();
-const mockCreateOffer = vi.fn();
-const mockRespondToOffer = vi.fn();
+const {
+  mockCreate,
+  mockFindById,
+  mockUpdate,
+  mockDelete,
+  mockList,
+  mockIsFavorited,
+  mockAddFavorite,
+  mockRemoveFavorite,
+  mockGetFavorites,
+  mockIncrementInquiryCount,
+  mockIncrementOfferCount,
+  mockCreateInquiry,
+  mockCreateOffer,
+  mockRespondToOffer,
+} = vi.hoisted(() => ({
+  mockCreate: vi.fn(),
+  mockFindById: vi.fn(),
+  mockUpdate: vi.fn(),
+  mockDelete: vi.fn(),
+  mockList: vi.fn(),
+  mockIsFavorited: vi.fn(),
+  mockAddFavorite: vi.fn(),
+  mockRemoveFavorite: vi.fn(),
+  mockGetFavorites: vi.fn(),
+  mockIncrementInquiryCount: vi.fn(),
+  mockIncrementOfferCount: vi.fn(),
+  mockCreateInquiry: vi.fn(),
+  mockCreateOffer: vi.fn(),
+  mockRespondToOffer: vi.fn(),
+}));
 
 vi.mock('@/domains/listings/repositories/listing.repository', () => ({
   ListingRepository: vi.fn().mockImplementation(() => ({
